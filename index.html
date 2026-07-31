@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Lovely မမ 💗</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+background:linear-gradient(135deg,#ffb6c1,#ffc0cb,#ff69b4);
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+color:white;
+}
+
+
+/* Password */
+
+.lock{
+width:90%;
+max-width:350px;
+background:rgba(255,255,255,0.25);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 10px 30px #ff69b4;
+}
+
+.lock h1{
+font-size:32px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:20px 0;
+border:none;
+border-radius:20px;
+text-align:center;
+}
+
+
+button{
+border:none;
+padding:12px 25px;
+border-radius:30px;
+background:#ff1493;
+color:white;
+font-size:16px;
+}
+
+
+/* Main */
+
+#love{
+display:none;
+width:90%;
+max-width:400px;
+background:rgba(255,255,255,.25);
+backdrop-filter:blur(15px);
+padding:25px;
+border-radius:25px;
+text-align:center;
+}
+
+
+.heart{
+
+font-size:90px;
+
+animation:beat 1s infinite;
+
+}
+
+
+@keyframes beat{
+
+50%{
+transform:scale(1.25);
+}
+
+}
+
+
+.date{
+
+font-size:25px;
+margin:15px;
+
+}
+
+
+.message{
+
+margin-top:20px;
+line-height:1.8;
+font-size:17px;
+
+}
+
+
+
+.heart-float{
+
+position:fixed;
+bottom:-20px;
+animation:up 6s linear infinite;
+
+}
+
+
+@keyframes up{
+
+to{
+
+transform:translateY(-100vh);
+opacity:0;
+
+}
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="lock" id="lock">
+
+<h1>🔒 Secret Love 💗</h1>
+
+<p>Enter Password</p>
+
+<input type="password" id="pass" placeholder="❤️">
+
+<button onclick="openLove()">
+Open Heart 💌
+</button>
+
+<p id="error"></p>
+
+</div>
+
+
+
+<div id="love">
+
+
+<h1>💗 For My Lovely မမ 💗</h1>
+
+
+<div class="heart">
+❤️
+</div>
+
+
+<div class="date">
+14.7.2026 ✨
+</div>
+
+
+<div class="message">
+
+ဒီနေ့ကစပြီး<br>
+
+မမနဲ့အတူရှိခဲ့တဲ့<br>
+အချိန်တိုင်းက<br>
+ကျွန်တော့်အတွက် အမှတ်တရလေးတွေပါ 💕
+
+<br><br>
+
+မမရဲ့ အပြုံးလေးက<br>
+ကျွန်တော့်နေ့ရက်တွေကို<br>
+ပိုလှပစေပါတယ် ❤️
+
+<br><br>
+
+Always remember,<br>
+You are my special person 💗
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+
+// Password ပြောင်းရန်
+
+let password="14.7.2026";
+
+
+function openLove(){
+
+let input=
+document.getElementById("pass").value;
+
+
+if(input==password){
+
+document.getElementById("lock").style.display="none";
+
+document.getElementById("love").style.display="block";
+
+}
+
+else{
+
+document.getElementById("error").innerHTML=
+"Wrong Password 💔";
+
+}
+
+}
+
+
+
+// Floating hearts
+
+setInterval(()=>{
+
+let h=document.createElement("div");
+
+h.className="heart-float";
+
+h.innerHTML="💗";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=
+(Math.random()*25+15)+"px";
+
+
+document.body.appendChild(h);
+
+
+setTimeout(()=>{
+
+h.remove();
+
+},6000);
+
+
+},300);
+
+
+</script>
+
+
+</body>
+</html>
